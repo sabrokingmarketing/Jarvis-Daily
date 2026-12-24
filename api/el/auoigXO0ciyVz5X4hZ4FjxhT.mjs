@@ -8,7 +8,7 @@ const DEFAULT_VOICE = 'onwK4e9ZLuTAKqWW03F9'; // "Daniel", ElevenLabs' built-in 
 const FALLBACK_MODEL = 'eleven_multilingual_v2';
 
 export default async function handler(req, res) {
-  const key = process.env.ELEVENLABS_API_KEY;
+  const key = process.env.ELEVENLABS_API_KEY || process.env.elevenlabsapi;
   if (!key) {
     res.status(500).setHeader('Content-Type', 'text/plain');
     res.send('Missing ELEVENLABS_API_KEY');
