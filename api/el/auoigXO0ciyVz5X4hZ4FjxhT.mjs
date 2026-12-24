@@ -42,8 +42,8 @@ export default async function handler(req, res) {
         const audio = Buffer.from(await r.arrayBuffer());
         res.setHeader('Content-Type', 'audio/mpeg');
         res.setHeader('Content-Disposition', 'inline; filename="jarvis-brief.mp3"');
-        // Cached on Vercel's CDN until the next deploy, so each day's brief is only made (and paid for) once.
-        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400');
+        // Cached on Vercel's CDN for an hour (and cleared by each deploy), so replays cost nothing and a new day's text is always picked up.
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
         res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         res.setHeader('X-Jarvis-Voice', `${voice} ${model}`);
         res.status(200).send(audio);
