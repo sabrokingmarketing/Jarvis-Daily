@@ -1,12 +1,11 @@
 {
+  "rewrites": [
+    { "source": "/b/auoigXO0ciyVz5X4hZ4FjxhT.txt", "destination": "/api/t/auoigXO0ciyVz5X4hZ4FjxhT" }
+  ],
   "headers": [
     {
-      "source": "/b/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0" },
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
+      "source": "/(b|api)/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }
